@@ -1,0 +1,594 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#a5222b">
+<title>Pentru Dienuca Vicoveanca 🎄</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 20px 12px 40px;
+    font-family: "Comic Sans MS", "Trebuchet MS", sans-serif;
+    background:
+        radial-gradient(circle at 10% 10%, #ffffff 2px, transparent 3px),
+        radial-gradient(circle at 80% 30%, #ffffff 2px, transparent 3px),
+        linear-gradient(145deg, #123f32, #1d5b43, #0d352b);
+    background-size: 65px 65px, 85px 85px, cover;
+    color: #493329;
+    overflow-x: hidden;
+}
+
+.page {
+    max-width: 760px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.container {
+    position: relative;
+    background: #fffaf0;
+    border: 5px dashed #b42b32;
+    border-radius: 28px;
+    padding: 28px 22px;
+    box-shadow: 7px 8px 0 #092c23;
+    overflow: hidden;
+}
+
+/* Christmas decorations */
+
+.decor {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+    user-select: none;
+}
+
+.tree-left {
+    top: 125px;
+    left: 8px;
+    font-size: 34px;
+    transform: rotate(-12deg);
+}
+
+.tree-right {
+    top: 125px;
+    right: 8px;
+    font-size: 34px;
+    transform: rotate(12deg);
+}
+
+.snow-left {
+    top: 350px;
+    left: 12px;
+    font-size: 27px;
+}
+
+.snow-right {
+    top: 500px;
+    right: 12px;
+    font-size: 30px;
+}
+
+.gift-left {
+    bottom: 160px;
+    left: 10px;
+    font-size: 35px;
+}
+
+.gift-right {
+    bottom: 100px;
+    right: 10px;
+    font-size: 35px;
+}
+
+.lights {
+    text-align: center;
+    font-size: 24px;
+    letter-spacing: 5px;
+    margin-bottom: 15px;
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    text-align: center;
+    color: #a5222b;
+    font-size: clamp(29px, 7vw, 43px);
+    line-height: 1.2;
+    margin: 8px 0;
+    transform: rotate(-1deg);
+    position: relative;
+    z-index: 2;
+}
+
+.subtitle {
+    text-align: center;
+    color: #39724f;
+    font-size: 17px;
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 2;
+}
+
+.message {
+    font-size: 20px;
+    line-height: 1.7;
+    position: relative;
+    z-index: 2;
+}
+
+.highlight {
+    color: #a5222b;
+    font-weight: bold;
+}
+
+.photo-frame {
+    max-width: 340px;
+    margin: 28px auto;
+    background: #f2e3cc;
+    padding: 11px 11px 19px;
+    border: 4px solid #b52e35;
+    border-radius: 8px;
+    box-shadow: 5px 6px 0 #d5b99c;
+    transform: rotate(1.5deg);
+    position: relative;
+    z-index: 2;
+}
+
+.photo-frame img {
+    width: 100%;
+    display: block;
+    border: 4px solid white;
+    border-radius: 3px;
+}
+
+.caption {
+    text-align: center;
+    color: #874038;
+    font-size: 16px;
+    margin-top: 12px;
+}
+
+.christmas-scene {
+    text-align: center;
+    font-size: 37px;
+    margin: 20px 0;
+    position: relative;
+    z-index: 2;
+}
+
+.intro-question {
+    text-align: center;
+    font-size: 20px;
+    line-height: 1.5;
+    color: #39724f;
+    margin: 25px 0;
+    position: relative;
+    z-index: 2;
+}
+
+.challenge {
+    text-align: center;
+    color: #a5222b;
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1.5;
+    margin: 25px 0 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.question {
+    text-align: center;
+    font-size: 27px;
+    color: #a5222b;
+    margin: 20px 0;
+    position: relative;
+    z-index: 2;
+}
+
+.buttons {
+    min-height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    position: relative;
+    z-index: 3;
+}
+
+button {
+    border: none;
+    border-radius: 18px;
+    padding: 16px 21px;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 4px 5px 0 rgba(0,0,0,0.15);
+    touch-action: manipulation;
+}
+
+#yesButton {
+    background: #a5222b;
+    color: white;
+    max-width: 280px;
+    line-height: 1.5;
+}
+
+#noButton {
+    background: #eee1ce;
+    color: #74352e;
+    position: relative;
+    z-index: 5;
+}
+
+/* Message shown only after the NO button runs away */
+
+#noMessage {
+    display: none;
+    position: fixed;
+    z-index: 10001;
+    background: #fffaf0;
+    color: #a5222b;
+    border: 2px dashed #b42b32;
+    border-radius: 12px;
+    padding: 7px 12px;
+    font-size: 17px;
+    font-weight: bold;
+    white-space: nowrap;
+    box-shadow: 2px 3px 0 rgba(0,0,0,0.15);
+    pointer-events: none;
+}
+
+#success {
+    display: none;
+    text-align: center;
+    padding: 30px 5px;
+    position: relative;
+    z-index: 2;
+}
+
+#success h2 {
+    color: #a5222b;
+    font-size: 35px;
+}
+
+#success p {
+    font-size: 21px;
+    line-height: 1.6;
+}
+
+.big-gift {
+    font-size: 65px;
+    animation: bounce 1s infinite alternate;
+}
+
+@keyframes bounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-12px); }
+}
+
+.footer {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 14px;
+    color: #39724f;
+    position: relative;
+    z-index: 2;
+}
+
+/* Phone layout */
+
+@media (max-width: 600px) {
+    body {
+        padding: 12px 9px 25px;
+    }
+
+    .container {
+        padding: 23px 15px;
+        border-width: 4px;
+        border-radius: 23px;
+    }
+
+    .message {
+        font-size: 18px;
+    }
+
+    .photo-frame {
+        max-width: 290px;
+    }
+
+    .buttons {
+        flex-direction: column;
+        gap: 24px;
+        min-height: 170px;
+    }
+
+    #yesButton {
+        width: 100%;
+        max-width: 290px;
+        min-height: 65px;
+    }
+
+    #noButton {
+        min-width: 130px;
+        min-height: 55px;
+    }
+
+    .tree-left, .tree-right,
+    .snow-left, .snow-right,
+    .gift-left, .gift-right {
+        font-size: 23px;
+    }
+
+    .question {
+        font-size: 24px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="page">
+<div class="container">
+
+    <!-- Decorations -->
+    <div class="decor tree-left">🎄</div>
+    <div class="decor tree-right">🎄</div>
+    <div class="decor snow-left">❄️</div>
+    <div class="decor snow-right">❄️</div>
+    <div class="decor gift-left">🎁</div>
+    <div class="decor gift-right">🎅</div>
+
+    <div class="lights">🔴 🟡 🟢 🔴 🟡 🟢</div>
+
+    <h1>Bună, Dienuca Vicoveanca! 🎄</h1>
+
+    <div class="subtitle">
+        Am o întrebare foarte importantă pentru tine...
+    </div>
+
+    <div class="message">
+        <p>
+            Șerban își dorește foarte mult să participi
+            alături de el la
+            <span class="highlight">jocul cu cadouri de Crăciun</span>
+            de duminică.
+        </p>
+
+        <p>
+            Ar fi mult mai frumos dacă ai fi și tu acolo! ❤️
+        </p>
+    </div>
+
+    <!-- Your photograph -->
+    <div class="photo-frame">
+        <img src="eu.png" alt="Șerban">
+        <div class="caption">
+            Eu, așteptând răspunsul tău... 👀
+        </div>
+    </div>
+
+    <div class="christmas-scene">
+        🎄 🎁 ⛄ 🎁 🎄
+    </div>
+
+    <div class="intro-question">
+        Care e răspunsul tău? ❤️
+    </div>
+
+    <div class="challenge">
+        (Te provoc să încerci să apeși „Nu”,
+        dacă reușești!) 😈
+    </div>
+
+    <div id="invitation">
+
+        <div class="question">
+            Participi la joc? 🎁
+        </div>
+
+        <div class="buttons">
+
+            <button id="yesButton">
+                O să particip cu mare drag ❤️
+            </button>
+
+            <button id="noButton">
+                Nu
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Hidden until the first attempt to press NO -->
+    <div id="noMessage">pe bune frate?</div>
+
+    <!-- YES screen -->
+    <div id="success">
+
+        <div class="big-gift">🎁</div>
+
+        <h2>ȘTIAM EU! 🥹</h2>
+
+        <p>
+            Așa te vreau! ❤️
+        </p>
+
+        <p>
+            Ne vedem duminică la jocul cu cadouri!
+        </p>
+
+        <div style="font-size:45px; margin-top:20px;">
+            🎄 🎅 🎁 ❤️ 🎁 🎄
+        </div>
+
+        <p>
+            Abia aștept!
+        </p>
+
+    </div>
+
+    <div class="footer">
+        Realizat cu mult spirit de Crăciun de Șerban 🎄
+    </div>
+
+</div>
+</div>
+
+<script>
+
+const noButton = document.getElementById("noButton");
+const yesButton = document.getElementById("yesButton");
+const noMessage = document.getElementById("noMessage");
+
+const invitation = document.getElementById("invitation");
+const success = document.getElementById("success");
+
+let hasTriedNo = false;
+
+/* Move the NO button to a new position */
+
+function moveNoButton() {
+
+    const width = noButton.offsetWidth;
+    const height = noButton.offsetHeight;
+
+    const margin = 12;
+
+    const maxX = Math.max(
+        margin,
+        window.innerWidth - width - margin
+    );
+
+    const maxY = Math.max(
+        margin,
+        window.innerHeight - height - margin
+    );
+
+    const x = margin + Math.random() * (maxX - margin);
+    const y = margin + Math.random() * (maxY - margin);
+
+    noButton.style.position = "fixed";
+    noButton.style.left = x + "px";
+    noButton.style.top = y + "px";
+    noButton.style.zIndex = "10000";
+
+    /* Show the message only after the first attempt */
+
+    if (!hasTriedNo) {
+        hasTriedNo = true;
+        noMessage.style.display = "block";
+    }
+
+    /* Keep the message directly underneath the button */
+
+    const buttonRect = noButton.getBoundingClientRect();
+
+    let messageX = buttonRect.left +
+        (buttonRect.width - noMessage.offsetWidth) / 2;
+
+    let messageY = buttonRect.bottom + 8;
+
+    messageX = Math.max(
+        5,
+        Math.min(
+            messageX,
+            window.innerWidth - noMessage.offsetWidth - 5
+        )
+    );
+
+    if (messageY + noMessage.offsetHeight > window.innerHeight - 5) {
+        messageY = buttonRect.top - noMessage.offsetHeight - 8;
+    }
+
+    noMessage.style.left = messageX + "px";
+    noMessage.style.top = messageY + "px";
+}
+
+/* Desktop: move when mouse approaches */
+
+noButton.addEventListener("pointerenter", function(event) {
+    if (event.pointerType === "mouse") {
+        moveNoButton();
+    }
+});
+
+/* Phone: move when finger tries to touch */
+
+noButton.addEventListener("pointerdown", function(event) {
+    if (event.pointerType !== "mouse") {
+        event.preventDefault();
+        moveNoButton();
+    }
+});
+
+/* Extra fallback if clicked */
+
+noButton.addEventListener("click", function(event) {
+    event.preventDefault();
+    moveNoButton();
+});
+
+/* YES button */
+
+yesButton.addEventListener("click", function() {
+
+    invitation.style.display = "none";
+    noMessage.style.display = "none";
+    noButton.style.display = "none";
+
+    success.style.display = "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+});
+
+/* Keep the message under the button if the screen rotates */
+
+window.addEventListener("resize", function() {
+
+    if (hasTriedNo && noButton.style.display !== "none") {
+
+        const rect = noButton.getBoundingClientRect();
+
+        let x = rect.left +
+            (rect.width - noMessage.offsetWidth) / 2;
+
+        let y = rect.bottom + 8;
+
+        x = Math.max(
+            5,
+            Math.min(x, window.innerWidth - noMessage.offsetWidth - 5)
+        );
+
+        if (y + noMessage.offsetHeight > window.innerHeight - 5) {
+            y = rect.top - noMessage.offsetHeight - 8;
+        }
+
+        noMessage.style.left = x + "px";
+        noMessage.style.top = y + "px";
+    }
+
+});
+
+</script>
+
+</body>
+</html>
